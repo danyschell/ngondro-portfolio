@@ -1,82 +1,55 @@
+# Ngöndro App — Engineering & QA Portfolio
 
-# Ngondro — Software Development & QA Engineering Portfolio
+An AI-assisted, offline-first Progressive Web App (PWA) for recording Buddhist preliminary practices. The project is designed for practitioners who need a simple daily diary, even without an internet connection, and a reliable way to recover their records when changing devices.
 
-## Project Overview
+**Author:** Daniel Schell | Senior QA Engineer / former Head of QA  
+**Status:** Active development and controlled laboratory validation.
 
-Ngondro is an offline-first Progressive Web Application (PWA) designed to help users record, manage and preserve their personal practice history across devices.
+## A real application, not just a test exercise
 
-The project combines AI-assisted software development, software architecture, security, data integrity, and comprehensive quality assurance.
+![Diary after recovering 10,000 synthetic operations, with exact restored practice totals](assets/diary-restored-test.webp)
 
-**Status:** Active development and integration testing.
+*Actual application interface after a laboratory recovery. All displayed practice counts are generated test data, not a practitioner's personal records.*
 
-## My Role
+## Selected engineering outcomes
 
-- Product requirements and functional design
-- AI-assisted development and technical collaboration
-- Test strategy and scenario design
-- Functional, integration and exploratory testing
-- API and database testing
-- Defect investigation and root cause analysis
-- Automated test validation
-- Version control and release management
+| Risk or challenge | Evidence |
+| --- | --- |
+| Recover a large diary without losing or duplicating records | 10,000 operations, including 1,999 corrections, restored to real IndexedDB; 12/12 browser checks passed |
+| Read a large remote ledger safely | 10,000 operations read from a real PostgreSQL/Supabase test database; 10/10 checks passed |
+| Prevent cross-account access | 20/20 read-only integration checks passed using two separate laboratory identities |
+| Keep a large history responsive | Initial history DOM reduced from 27,999 to 139 nodes; every one of 2,000 day groups remained accessible |
+| Preserve data through an interrupted software update | 10/10 service worker lifecycle checks passed on retry, including offline reopening and retaining an unsaved draft |
 
-## Technology Stack
+Results are from isolated laboratory scenarios with synthetic data. They are not production reliability claims or mobile-device performance certification.
 
-| Component | Technology |
-|---|---|
-| Frontend | Progressive Web Application, JavaScript |
-| Local storage | IndexedDB |
-| Backend | Supabase, PostgreSQL |
-| API integration | REST, PostgREST |
-| Personal backup | Google Sheets API, OAuth 2.0 |
-| Offline capabilities | Service Workers, Cache Storage |
-| Testing | JavaScript, Node.js, Python, SQL |
-| Version control | Git, GitHub |
+## Technical approach
 
-## QA Engineering Focus
+- Local-first persistence with IndexedDB and atomic transactions.
+- Immutable operation IDs, canonical hashes, replay and explicit corrections.
+- Versioned service worker shell for offline access and controlled updates.
+- PostgreSQL / Supabase with row-level security, authenticated ownership and paginated reads.
+- Personal Google Sheets backup as part of the intended architecture; disabled in the integrated laboratory pilot pending further validation.
+- Risk-based automation and regression testing across pure logic, browser, database and HTTP layers.
 
-The project emphasizes preventing data loss, inconsistent state, duplicate records, unauthorized access and failures during synchronization.
+## My contribution
 
-Key testing areas include:
+I lead requirements, product decisions, risk analysis, acceptance criteria and the QA strategy. I collaborate iteratively with an AI coding agent to design and implement components, generate automated checks, investigate failures and refine the architecture.
 
-- Offline operation and reconnection
-- Data integrity and idempotency
-- Atomic transactions and rollback
-- Disaster recovery and device replacement
-- User isolation and authorization
-- API validation and error handling
-- Capacity and performance testing
-- Automated browser-based UI testing
-- Service worker updates and offline reopening
-- Regression testing
+I execute independent validation in my Windows and Chrome environment, review actual evidence, challenge assumptions and control the Git integration workflow. Failed checks and limitations are retained rather than silently discarded.
 
-## Selected Engineering Achievements
+My focus is not merely getting tests to pass: it is proving that a practitioner's records remain correct and recoverable during realistic failures.
 
-| Scenario | Validated result |
-|---|---|
-| Remote history retrieval | 10,000 operations retrieved and verified against real Supabase infrastructure |
-| Data recovery | Atomic restoration of 10,000 operations into browser IndexedDB |
-| Interrupted recovery | Complete rollback with no partial installation |
-| Incremental synchronization | Synthetic validation of one-operation readback without downloading the complete history |
-| History integrity | Detection of modified historical operations through cryptographic commitments |
-| SQL optimization | Approximately 47.5% reduction in measured full-prefix commitment calculation time |
+## Explore the portfolio
 
-All capacity tests use synthetic laboratory data. Results are not production performance guarantees.
+- [Architecture and data flow](docs/architecture.md)
+- [Risk-based QA strategy](docs/qa-strategy.md)
+- [Engineering case studies](docs/case-studies.md)
+- [Evidence and measurement methodology](evidence/README.md)
+- [Selected structured results](evidence/selected-results.json)
 
-## AI-Assisted Development Workflow
+## Privacy and access
 
-AI is used as a technical collaborator throughout the development lifecycle, including architecture analysis, implementation, automated test generation and defect investigation.
+This public repository is a documentation portfolio, not a distributable application. The operational implementation, deployment configuration, credentials, private test fixtures and practitioner data are excluded. The original development repository is private. Production access controls remain a separate requirement from repository visibility.
 
-Every deliverable is reviewed and validated through controlled test execution, evidence collection, regression testing and Git commits.
-
-## Privacy and Security
-
-This public repository contains selected project documentation and sanitized QA evidence.
-
-The operational source code, production configuration, credentials and personal user data are not publicly available.
-
-## Author
-
-**Daniel Schell**
-
-Senior QA Engineer | QA Lead | AI-Assisted Software Development
+No public application installation or access is offered here.

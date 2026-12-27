@@ -1,0 +1,177 @@
+{
+  "title": "Ngondro selected QA evidence",
+  "period": "2026-12",
+  "provenance": "Curated from recorded laboratory reports and user-supplied Windows console evidence; not raw logs.",
+  "productionCertification": false,
+  "tests": [
+    {
+      "id": "QA-OWNER-ISOLATION",
+      "scope": "Read-only owner isolation, exact pagination and anonymous denial",
+      "environment": "Real authenticated database HTTP; fictitious identities",
+      "status": "PASS",
+      "passed": 20,
+      "total": 20,
+      "businessWriteCalls": 0
+    },
+    {
+      "id": "QA-REMOTE-CAPACITY",
+      "scope": "Exact read and recovery planning",
+      "environment": "Real PostgreSQL/Supabase laboratory; synthetic history",
+      "status": "PASS",
+      "passed": 10,
+      "total": 10,
+      "fixture": {
+        "operations": 10000,
+        "corrections": 1999,
+        "totals": {
+          "refuge": 40977,
+          "prostrations": 38999
+        }
+      },
+      "measurementOnly": true,
+      "pageSize250": {
+        "pages": 40,
+        "rows": 10000,
+        "logicalRowBytes": 11995156,
+        "maxPageRows": 250,
+        "elapsedMs": 17086.3
+      },
+      "pageSize137": {
+        "pages": 73,
+        "rows": 10000,
+        "logicalRowBytes": 11995189,
+        "maxPageRows": 137,
+        "elapsedMs": 26468.5
+      }
+    },
+    {
+      "id": "QA-RECOVERY-SOURCE",
+      "scope": "Authenticate, isolate and verify the original synthetic history",
+      "environment": "Real test database read-only",
+      "status": "PASS",
+      "passed": 8,
+      "total": 8
+    },
+    {
+      "id": "QA-RECOVERY-INSTALL",
+      "scope": "Preview, interrupted transaction rollback, confirmed installation, idempotency and offline reopen",
+      "environment": "Real Chrome/Windows and IndexedDB; verified snapshot over loopback",
+      "status": "PASS",
+      "passed": 12,
+      "total": 12,
+      "fixture": {
+        "operations": 10000,
+        "corrections": 1999,
+        "totals": {
+          "refuge": 40977,
+          "prostrations": 38999
+        }
+      },
+      "measurementOnly": true,
+      "metrics": {
+        "installMs": 1187.9,
+        "verifiedReadbackMs": 533.5,
+        "retryMs": 520.1,
+        "offlineAtReopen": true,
+        "offlineReopenMs": 757.7,
+        "offlineUIBootMs": 629,
+        "historyInitialDays": 30
+      },
+      "limitation": "Offline database/diary reopening, not a cold PWA reload."
+    },
+    {
+      "id": "QA-HISTORY-PAGINATION",
+      "scope": "Bounded initial history and full traversal",
+      "environment": "Real Chrome/Windows and IndexedDB; synthetic records",
+      "status": "PASS",
+      "passed": 15,
+      "total": 15,
+      "measurementOnly": true,
+      "operations": 10000,
+      "previous": {
+        "historyDomNodes": 27999,
+        "historyDailyGroups": 2000,
+        "historyRenderMs": 32.9,
+        "historyPaintMs": 133
+      },
+      "paginated": {
+        "historyDomNodes": 139,
+        "historyDailyGroups": 2000,
+        "historyInitialDailyGroups": 30,
+        "historyPages": 67,
+        "historyMaxPageDomNodes": 139,
+        "historyRenderMs": 5.1,
+        "historyPaintMs": 33
+      }
+    },
+    {
+      "id": "QA-FUNCTIONAL-DIARY",
+      "scope": "Functional UI, atomicity, corrections, practice transitions, archived and paginated histories",
+      "environment": "Real browser and IndexedDB; local synthetic records",
+      "status": "PASS",
+      "passed": 39,
+      "total": 39
+    },
+    {
+      "id": "QA-SHELL-FIRST-ATTEMPT",
+      "scope": "Activation timeout; incomplete run",
+      "environment": "Real service worker, Cache Storage and IndexedDB; synthetic delivery",
+      "status": "FAIL",
+      "passed": 1,
+      "total": 10,
+      "executed": 2,
+      "limitation": "Root cause not established by subsequent successful retry."
+    },
+    {
+      "id": "QA-SHELL-RETRY",
+      "scope": "Full successful retry including failed update, draft, activation and offline reopen",
+      "environment": "Real service worker, Cache Storage and IndexedDB; synthetic delivery",
+      "status": "PASS",
+      "passed": 10,
+      "total": 10
+    },
+    {
+      "id": "QA-COMMITMENT-CANDIDATE",
+      "scope": "Incremental verification and old-prefix mutation rejection",
+      "environment": "Synthetic JavaScript independent oracle; Windows console summary",
+      "status": "PASS",
+      "passed": 28,
+      "total": 28,
+      "measurementOnly": true,
+      "operations": 10000,
+      "unchanged": {
+        "headReads": 2,
+        "headBytes": 868,
+        "dataPages": 0,
+        "dataRows": 0,
+        "dataBytes": 0
+      },
+      "oneNewOperation": {
+        "headReads": 2,
+        "headBytes": 868,
+        "dataPages": 1,
+        "dataRows": 1,
+        "dataBytes": 1169
+      },
+      "limitation": "No real HTTP or production installation. Server commitment still recomputes over history."
+    },
+    {
+      "id": "QA-COMMITMENT-SQL-DRYRUN",
+      "scope": "Optimized commitment parity with reference",
+      "environment": "Real PostgreSQL; rollback-only",
+      "status": "PASS_IF_NO_PRIOR_SQL_ERROR",
+      "expectedChecks": 15,
+      "noPriorSqlErrorReported": true,
+      "candidatePresentAfter": false,
+      "measurementOnly": true,
+      "metrics": {
+        "fullHeadMs": 1894.4,
+        "fullPrefixMs": 1876.5,
+        "prefix9998RpcMs": 1867.5,
+        "prefix9998ReferenceAggregateMs": 3586.9,
+        "exactReferenceMatch": true
+      },
+      "limitation": "Single dry-run observations, not deployment or end-to-end performance acceptance."
+    }
+  ]
+}
